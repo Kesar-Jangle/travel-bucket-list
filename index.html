@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Travel Bucket List</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>My Travel Bucket List</h1>
+    <p>Save the places you dream of, then stamp them once you’ve been.</p>
+  </header>
+
+  <main>
+    <section class="progress" aria-live="polite">
+      <div><strong id="total">0</strong> total destinations</div>
+      <div><strong id="visited">0</strong> visited</div>
+      <progress id="progressBar" value="0" max="1" aria-label="Places visited"></progress>
+    </section>
+
+    <form id="addForm">
+      <label>Destination
+        <input id="place" type="text" placeholder="Kyoto" required maxlength="50">
+      </label>
+      <label>Country
+        <input id="country" type="text" placeholder="Japan" required maxlength="50">
+      </label>
+      <label>Priority
+        <select id="priority">
+          <option>High</option>
+          <option selected>Medium</option>
+          <option>Low</option>
+        </select>
+      </label>
+      <label class="wide">Notes (optional)
+        <input id="notes" type="text" placeholder="See the cherry blossoms" maxlength="120">
+      </label>
+      <button type="submit">Add destination</button>
+    </form>
+
+    <nav aria-label="Filter destinations">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="pending" aria-pressed="false">Not Visited</button>
+      <button type="button" data-filter="visited" aria-pressed="false">Visited</button>
+    </nav>
+
+    <ul id="list"></ul>
+    <p id="empty" hidden></p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
